@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReBumi — Marketplace Bahan Sisa Produktif | Waste Today, Resource Tomorrow</title>
+  <meta name="description" content="ReBumi mempertemukan pemasok bahan sisa produktif (kain perca, kardus, plastik PET, ampas kopi, kayu) dengan pengrajin, UMKM kreatif, dan komunitas daur ulang." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       NAVBAR (Presentation Layer)
+       ====================================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#beranda" class="brand" data-nav="home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+            <path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.77 1.77 0 0 0 0-1.77l-1.43-2.48"/>
+            <path d="m14 16-3 3 3 3"/>
+            <path d="M8.293 13.596 7.196 9.5 3.1 10.598"/>
+            <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/>
+            <path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>
+          </svg>
+        </span>
+        <span>ReBumi</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#beranda" class="nav-link active" data-nav="home">Beranda</a>
+        <a href="#katalog" class="nav-link" data-nav="catalog">Katalog</a>
+        <a href="#jual" class="nav-link" data-nav="sell">Jual Bahan</a>
+        <a href="#pesanan" class="nav-link" data-nav="orders">
+          Pesanan <span class="nav-badge" id="ordersBadge" style="display:none;">0</span>
+        </a>
+        <a href="#admin" class="nav-link" data-nav="admin">
+          Moderasi Admin <span class="nav-badge" id="adminBadge">2</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Notifications -->
+        <div class="dropdown-wrap">
+          <button class="icon-btn" id="notifBtn" aria-label="Notifikasi">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </svg>
+            <span class="icon-dot" id="notifDot" style="display:none;"></span>
+          </button>
+          <div class="dropdown-menu" id="notifDropdown">
+            <div class="dropdown-header">
+              <span>Notifikasi</span>
+              <button class="link-more" id="markReadBtn" style="font-size:0.75rem;">Tandai dibaca</button>
+            </div>
+            <div id="notifList"></div>
+          </div>
+        </div>
+
+        <!-- Account / Demo Role Switcher -->
+        <div class="dropdown-wrap">
+          <button class="role-pill" id="accountBtn">
+            <span class="avatar-sm" id="navAvatar">RP</span>
+            <span id="navUserName">Raka Pratama</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+          <div class="dropdown-menu" id="accountDropdown">
+            <div class="dropdown-header">
+              <span>Ganti Akun / Peran Demo</span>
+            </div>
+            <div id="accountList"></div>
+            <div style="border-top:1px solid var(--border);margin-top:8px;padding-top:8px;display:flex;gap:8px;">
+              <button class="btn btn-soft btn-sm" style="flex:1;" id="openAuthModalBtn">Daftar Akun Baru</button>
+              <button class="btn btn-danger-soft btn-sm" id="resetDemoBtn" title="Reset data awal">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         VIEW 1: BERANDA (HOME PAGE)
+         ==================================================================== -->
+    <section id="view-home" class="view-section active">
+      <div class="container">
+        <div class="hero-wrap">
+          <div class="hero-card">
+            <div>
+              <span class="hero-eyebrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                </svg>
+                Pilot Ekonomi Sirkular Surabaya
+              </span>
+              <h1 class="hero-title">Beri Nilai Baru untuk Setiap Sisa</h1>
+              <p class="hero-tagline">“Waste Today, Resource Tomorrow.”</p>
+              <p class="hero-desc">
+                Temukan kain perca, kardus bersih, botol PET, hingga ampas kopi langsung dari kafe dan UMKM sekitar Surabaya untuk diolah kembali menjadi karya bernilai.
+              </p>
+
+              <form class="hero-search" id="heroSearchForm">
+                <input type="text" id="heroSearchInput" placeholder="Cari kain perca, kardus, ampas kopi..." />
+                <button type="submit" aria-label="Cari bahan">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                  </svg>
+                </button>
+              </form>
+
+              <div class="hero-stats" id="heroStats">
+                <!-- Diisi oleh Presentation Layer -->
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <div class="hero-photo-frame">
+                <img
+                  src="https://images.unsplash.com/photo-1680281707970-fa96c99f2ada?auto=format&fit=crop&w=1200&q=80"
+                  alt="Penyaluran bahan sisa produktif ReBumi"
+                  onerror="this.src='img/prod-kardus.jpg'"
+                />
+              </div>
+              <div class="hero-float-card">
+                <span class="float-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Bebas Biaya Listing</strong>
+                  <span>Serah terima langsung antar pengguna</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kategori Bahan -->
+        <div class="section-block">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Kategori Bahan</h2>
+              <p class="section-sub">Pilih jenis bahan sisa non-berbahaya yang siap dimanfaatkan kembali</p>
+            </div>
+            <button class="link-more" data-nav="catalog">Lihat Semua →</button>
+          </div>
+          <div class="category-grid" id="homeCategoryGrid"></div>
+        </div>
+
+        <!-- Produk Terbaru -->
+        <div class="section-block">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Produk Terbaru</h2>
+              <p class="section-sub">Pasokan baru terverifikasi dari UMKM, kafe, dan rumah tangga Surabaya</p>
+            </div>
+            <button class="link-more" data-nav="catalog">Jelajahi Katalog →</button>
+          </div>
+          <div class="product-grid" id="homeProductGrid"></div>
+        </div>
+
+        <!-- Alur Singkat Visual -->
+        <div class="section-block">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Cara Kerja ReBumi</h2>
+              <p class="section-sub">Praktis, transparan, dan saling menjaga kepercayaan</p>
+            </div>
+          </div>
+          <div class="steps-visual-grid">
+            <div class="step-visual-card">
+              <div class="step-num">1</div>
+              <h3>Unggah & Moderasi Bahan</h3>
+              <p>Pemasok memfoto bahan sisa, mengisi kondisi serta lokasi. Admin memastikan kelayakan bahan sebelum tayang.</p>
+            </div>
+            <div class="step-visual-card">
+              <div class="step-num">2</div>
+              <h3>Ajukan Permintaan & Kunci Stok</h3>
+              <p>Pengrajin mencari sesuai kategori & lokasi, lalu mengajukan jumlah. Saat diterima pemasok, stok otomatis terkunci.</p>
+            </div>
+            <div class="step-visual-card">
+              <div class="step-num">3</div>
+              <h3>Serah Terima Mandiri & Ulasan</h3>
+              <p>Pembayaran langsung (atau gratis untuk donasi), ambil mandiri di lokasi mitra, lalu beri ulasan untuk reputasi.</p>
+            </div>
+          </div>
+
+          <div class="cta-banner">
+            <div>
+              <h3>Punya kain perca, kardus, atau ampas kopi menumpuk?</h3>
+              <p>Jangan biarkan berakhir di TPA. Unggah gratis di ReBumi dalam kurang dari 3 menit dan biarkan pengrajin lokal menghidupkannya kembali.</p>
+            </div>
+            <button class="btn btn-white" data-nav="sell">+ Mulai Jual / Donasikan Bahan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: KATALOG BAHAN
+         ==================================================================== -->
+    <section id="view-catalog" class="view-section">
+      <div class="container">
+        <div class="section-block">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Katalog Bahan Sisa</h2>
+              <p class="section-sub" id="catalogCountText">Menampilkan bahan sisa produktif siap olah</p>
+            </div>
+            <button class="btn btn-primary btn-sm" data-nav="sell">+ Pasang Listing</button>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="catalog-top-row">
+              <div class="search-input-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input type="text" id="catalogSearch" placeholder="Cari nama bahan, lokasi, atau nama UMKM..." />
+              </div>
+
+              <select id="filterLocation" class="filter-select" aria-label="Filter lokasi">
+                <option value="all">Semua Lokasi</option>
+              </select>
+
+              <select id="filterPriceType" class="filter-select" aria-label="Filter tipe harga">
+                <option value="all">Semua Harga</option>
+                <option value="free">Gratis / Donasi</option>
+                <option value="paid">Berbayar</option>
+              </select>
+
+              <select id="filterSort" class="filter-select" aria-label="Urutkan">
+                <option value="default">Urutkan: Rekomendasi</option>
+                <option value="price_asc">Harga Terendah</option>
+                <option value="price_desc">Harga Tertinggi</option>
+                <option value="stock_desc">Stok Terbanyak</option>
+              </select>
+            </div>
+
+            <div class="chip-row">
+              <div class="chip-group" id="catalogCategoryChips"></div>
+              <div class="view-toggle">
+                <button type="button" id="gridViewBtn" class="active">Grid</button>
+                <button type="button" id="listViewBtn">Daftar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-grid" id="catalogGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: JUAL BAHAN SISA (FORMULIR PEMASOK)
+         ==================================================================== -->
+    <section id="view-sell" class="view-section">
+      <div class="container">
+        <div class="section-block">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Jual atau Donasikan Bahan Sisa</h2>
+              <p class="section-sub">Lengkapi informasi bahan dengan jujur agar cepat disetujui moderator dan mudah ditemukan pengrajin</p>
+            </div>
+          </div>
+
+          <form class="sell-card" id="sellForm">
+            <!-- Kolom Kiri: Upload Foto -->
+            <div>
+              <label class="form-label" style="display:block;margin-bottom:8px;">Foto Bahan Sisa</label>
+              <div class="upload-dropzone" id="uploadDropzone">
+                <input type="file" id="sellImageFile" accept="image/*" hidden />
+                <img id="sellImagePreview" class="preview-img" src="img/prod-kardus.jpg" alt="Preview foto bahan" />
+                <div style="margin-top:6px;">
+                  <strong style="color:var(--green-900);font-size:0.9rem;">Klik untuk unggah foto dari perangkat</strong>
+                  <p style="font-size:0.78rem;color:var(--text-muted);">Atau pilih foto contoh di bawah untuk simulasi cepat</p>
+                </div>
+              </div>
+
+              <div class="sample-thumbs" id="sampleThumbs">
+                <button type="button" class="sample-thumb active" data-img="img/prod-kardus.jpg">
+                  <img src="img/prod-kardus.jpg" alt="Contoh Kardus" />
+                </button>
+                <button type="button" class="sample-thumb" data-img="https://images.pexels.com/photos/24513121/pexels-photo-24513121.jpeg?auto=compress&cs=tinysrgb&w=900">
+                  <img src="https://images.pexels.com/photos/24513121/pexels-photo-24513121.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Contoh Kain" />
+                </button>
+                <button type="button" class="sample-thumb" data-img="https://images.unsplash.com/photo-1756460134962-a2890033b968?auto=format&fit=crop&w=900&q=80">
+                  <img src="https://images.unsplash.com/photo-1756460134962-a2890033b968?auto=format&fit=crop&w=900&q=80" alt="Contoh Ampas Kopi" />
+                </button>
+                <button type="button" class="sample-thumb" data-img="https://images.unsplash.com/photo-1743342716826-1fb32cc467d9?auto=format&fit=crop&w=900&q=80">
+                  <img src="https://images.unsplash.com/photo-1743342716826-1fb32cc467d9?auto=format&fit=crop&w=900&q=80" alt="Contoh Botol PET" />
+                </button>
+              </div>
+              <input type="hidden" id="sellImageUrl" value="img/prod-kardus.jpg" />
+            </div>
+
+            <!-- Kolom Kanan: Formulir Detail -->
+            <div class="form-grid">
+              <div class="form-group full">
+                <label class="form-label" for="sellCategory">Kategori Bahan</label>
+                <select id="sellCategory" class="form-control" required></select>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="sellTitle">Nama Bahan</label>
+                <input type="text" id="sellTitle" class="form-control" placeholder="Contoh: Kain Perca Katun Motif Pastel" required />
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="sellDesc">Deskripsi Kondisi & Detail Bahan</label>
+                <textarea id="sellDesc" class="form-control" placeholder="Jelaskan kebersihan, ukuran rata-rata, dan potensi penggunaannya..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="sellStock">Jumlah Stok</label>
+                <input type="number" id="sellStock" class="form-control" min="1" value="5" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="sellUnit">Satuan</label>
+                <select id="sellUnit" class="form-control">
+                  <option value="kg">Kilogram (kg)</option>
+                  <option value="pcs">Pcs / Buah</option>
+                  <option value="karung">Karung</option>
+                  <option value="ikat">Ikat / Bundel</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <div class="toggle-free-row">
+                  <label for="sellIsFree">
+                    <input type="checkbox" id="sellIsFree" style="width:18px;height:18px;accent-color:var(--green-800);" />
+                    Berikan Gratis (Donasi Bahan Sisa)
+                  </label>
+                  <span class="badge badge-condition">Bebas Komisi</span>
+                </div>
+              </div>
+
+              <div class="form-group" id="sellPriceGroup">
+                <label class="form-label" for="sellPrice">Harga per Satuan (Rp)</label>
+                <input type="number" id="sellPrice" class="form-control" min="0" step="500" placeholder="Contoh: 15000" value="15000" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="sellCondition">Kondisi Bahan</label>
+                <select id="sellCondition" class="form-control">
+                  <option value="Sangat Baik">Sangat Baik (Bersih & Rapi)</option>
+                  <option value="Baik" selected>Baik (Layak Olah)</option>
+                  <option value="Cukup">Cukup (Perlu Pemilahan Ringan)</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="sellLocation">Lokasi Pengambilan</label>
+                <select id="sellLocation" class="form-control"></select>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="sellHandover">Catatan Serah Terima Mandiri</label>
+                <input type="text" id="sellHandover" class="form-control" placeholder="Contoh: Ambil di lokasi jam 09.00–17.00 atau kirim kurir instan" />
+              </div>
+
+              <div class="form-group full" style="margin-top:6px;">
+                <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;">
+                  Kirim untuk Moderasi & Tayangkan
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: PESANAN & TRANSAKSI SAYA (ALUR OPERASIONAL 9 TAHAP)
+         ==================================================================== -->
+    <section id="view-orders" class="view-section">
+      <div class="container">
+        <div class="section-block">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Aktivitas & Transaksi Saya</h2>
+              <p class="section-sub" id="ordersRoleSubtitle">Pantau permintaan, konfirmasi stok, pembayaran mandiri, dan ulasan</p>
+            </div>
+          </div>
+
+          <div class="tabs-bar">
+            <button class="tab-btn active" data-order-tab="buying">Permintaan Saya (Pembeli)</button>
+            <button class="tab-btn" data-order-tab="selling">Permintaan Masuk (Pemasok)</button>
+            <button class="tab-btn" data-order-tab="mylistings">Kelola Listing & Stok Saya</button>
+          </div>
+
+          <div id="ordersContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 5: PANEL MODERASI ADMIN
+         ==================================================================== -->
+    <section id="view-admin" class="view-section">
+      <div class="container">
+        <div class="section-block">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Panel Moderasi & Pemantauan Admin</h2>
+              <p class="section-sub">Periksa kelayakan bahan sisa non-berbahaya dan pantau dampak ekonomi sirkular Surabaya</p>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="adminStatsGrid"></div>
+
+          <h3 style="font-size:1.15rem;color:var(--green-900);margin-bottom:14px;">Antrean Moderasi Listing Baru</h3>
+          <div class="order-list" id="adminPendingList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       MODAL DETAIL PRODUK (Sesuai Mockup Hal. 20)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-box">
+      <button class="modal-close" data-close-modal="detailModal" aria-label="Tutup">✕</button>
+      <div class="detail-content" id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL DAFTAR / LOGIN AKUN
+       ====================================================================== -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box modal-sm">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="color:var(--green-900);font-size:1.2rem;">Gabung Komunitas ReBumi</h3>
+        <button class="icon-btn" data-close-modal="authModal" style="width:34px;height:34px;">✕</button>
+      </div>
+      <form id="authForm" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="form-group">
+          <label class="form-label" for="authName">Nama Lengkap</label>
+          <input type="text" id="authName" class="form-control" placeholder="Contoh: Nabila Azzahra" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="authEmail">Email</label>
+          <input type="email" id="authEmail" class="form-control" placeholder="nabila@email.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="authShop">Nama Toko / Komunitas / UMKM (Opsional)</label>
+          <input type="text" id="authShop" class="form-control" placeholder="Contoh: Kriya Perca ITS" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="authRole">Peran Utama</label>
+          <select id="authRole" class="form-control">
+            <option value="keduanya">Pemasok & Pembeli (Keduanya)</option>
+            <option value="pemasok">Pemasok Bahan Sisa (UMKM / Kafe / Rumah Tangga)</option>
+            <option value="pembeli">Pembeli Bahan (Pengrajin / Komunitas Daur Ulang)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="authLocation">Domisili</label>
+          <select id="authLocation" class="form-control"></select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:6px;">Buat Akun & Masuk</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL LAPORAN PEMBAYARAN MANDIRI (TAHAP 7 PILOT)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="paymentModal">
+    <div class="modal-box modal-sm">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="color:var(--green-900);font-size:1.15rem;">Laporkan Pembayaran Mandiri</h3>
+        <button class="icon-btn" data-close-modal="paymentModal" style="width:34px;height:34px;">✕</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:16px;" id="paymentModalDesc"></p>
+      <form id="paymentForm" style="display:flex;flex-direction:column;gap:14px;">
+        <input type="hidden" id="payReqId" />
+        <div class="form-group">
+          <label class="form-label" for="payMethod">Metode Pembayaran</label>
+          <select id="payMethod" class="form-control">
+            <option value="QRIS Langsung ke Pemasok">QRIS Langsung ke Pemasok</option>
+            <option value="Transfer Bank (BCA / Mandiri / BRI)">Transfer Bank (BCA / Mandiri / BRI)</option>
+            <option value="E-Wallet (GoPay / OVO / Dana)">E-Wallet (GoPay / OVO / Dana)</option>
+            <option value="Tunai saat Serah Terima (COD)">Tunai saat Serah Terima (COD)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="payProofNote">Catatan / Nomor Referensi Bukti</label>
+          <input type="text" id="payProofNote" class="form-control" placeholder="Contoh: Transfer BCA a.n Raka, Ref #88219" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Kirim Laporan Pembayaran</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL ULASAN & RATING (TAHAP 9)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="reviewModal">
+    <div class="modal-box modal-sm">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="color:var(--green-900);font-size:1.15rem;">Beri Ulasan Pemasok</h3>
+        <button class="icon-btn" data-close-modal="reviewModal" style="width:34px;height:34px;">✕</button>
+      </div>
+      <form id="reviewForm" style="display:flex;flex-direction:column;gap:14px;">
+        <input type="hidden" id="revReqId" />
+        <div class="form-group">
+          <label class="form-label" for="revRating">Penilaian (1–5 Bintang)</label>
+          <select id="revRating" class="form-control">
+            <option value="5">★★★★★ — Sangat Sesuai & Ramah</option>
+            <option value="4">★★★★☆ — Baik & Layak Olah</option>
+            <option value="3">★★★☆☆ — Cukup Sesuai</option>
+            <option value="2">★★☆☆☆ — Kurang Sesuai</option>
+            <option value="1">★☆☆☆☆ — Tidak Sesuai</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="revComment">Ceritakan Pengalaman Anda</label>
+          <textarea id="revComment" class="form-control" placeholder="Bagaimana kondisi bahan dan proses serah terimanya?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Kirim Ulasan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       CHAT DRAWER INTERAKTIF
+       ====================================================================== -->
+  <aside class="chat-drawer" id="chatDrawer">
+    <div class="chat-header">
+      <div>
+        <strong id="chatSellerName" style="display:block;font-size:0.94rem;">Toko Hijau</strong>
+        <small id="chatListingTitle" style="opacity:0.8;font-size:0.75rem;">Kain Perca Katun</small>
+      </div>
+      <button id="closeChatBtn" style="color:#fff;font-size:1.1rem;" aria-label="Tutup chat">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <form class="chat-form" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Tanya kondisi atau jadwal ambil..." autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
+    </form>
+  </aside>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:#fff;margin-bottom:12px;">
+            <span class="brand-mark" style="background:rgba(255,255,255,0.16);box-shadow:none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+                <path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.77 1.77 0 0 0 0-1.77l-1.43-2.48"/>
+                <path d="m14 16-3 3 3 3"/>
+              </svg>
+            </span>
+            <span>ReBumi</span>
+          </div>
+          <p style="font-size:0.88rem;line-height:1.65;max-width:340px;">
+            Marketplace berbasis website untuk optimalisasi pemanfaatan limbah produktif melalui Sistem Informasi Bisnis. <em>Waste Today, Resource Tomorrow.</em>
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="#beranda" data-nav="home">Beranda</a></li>
+            <li><a href="#katalog" data-nav="catalog">Katalog Bahan</a></li>
+            <li><a href="#jual" data-nav="sell">Jual Bahan Sisa</a></li>
+            <li><a href="#pesanan" data-nav="orders">Aktivitas & Pesanan</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Kategori Populer</h4>
+          <ul>
+            <li><a href="#katalog" data-quick-cat="kain">Kain Perca & Denim</a></li>
+            <li><a href="#katalog" data-quick-cat="kardus">Kardus & Kertas Kraft</a></li>
+            <li><a href="#katalog" data-quick-cat="plastik">Botol Plastik PET</a></li>
+            <li><a href="#katalog" data-quick-cat="ampas-kopi">Ampas Kopi Kering</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Wilayah Pilot</h4>
+          <ul>
+            <li>Surabaya Timur (Sukolilo, Mulyorejo, Rungkut)</li>
+            <li>Surabaya Pusat & Selatan (Gubeng, Wonokromo)</li>
+            <li>Departemen Manajemen Bisnis — ITS Surabaya</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ReBumi — Sistem Informasi Bisnis (B), Institut Teknologi Sepuluh Nopember.</span>
+        <span>Three-Tier Architecture Prototype</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- THREE-TIER ARCHITECTURE SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/application.js"></script>
+  <script src="js/presentation.js"></script>
+</body>
+</html>
